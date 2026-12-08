@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/aishwary11/fiber-tut/types"
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/pquerna/otp/totp"
 )
@@ -27,7 +27,7 @@ func GenerateToken(user types.User) (string, error) {
 	return tokenString, nil
 }
 
-func ResponseHelper(c *fiber.Ctx, statusCode int, message string, data any) error {
+func ResponseHelper(c fiber.Ctx, statusCode int, message string, data any) error {
 	response := fiber.Map{
 		"message": message,
 		"data":    data,

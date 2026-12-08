@@ -2,7 +2,7 @@ package routes
 
 import (
 	"github.com/aishwary11/fiber-tut/controller"
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 )
 
 func ItemRoutes(app *fiber.App) {

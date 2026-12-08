@@ -6,14 +6,14 @@ import (
 
 	"github.com/aishwary11/fiber-tut/types"
 	"github.com/aishwary11/fiber-tut/utils"
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
-func SignIn(c *fiber.Ctx) error {
+func SignIn(c fiber.Ctx) error {
 	var req types.User
-	if err := c.BodyParser(&req); err != nil {
+	if err := c.Bind().Body(&req); err != nil {
 		return utils.ResponseHelper(c, fiber.StatusBadRequest, "Invalid request body", nil)
 	}
 	collection := utils.GetCollection("users")
@@ -41,6 +41,6 @@ func SignIn(c *fiber.Ctx) error {
 	return utils.ResponseHelper(c, fiber.StatusOK, "Sign In successful", fiber.Map{"token": token})
 }
 
-func SignUp(c *fiber.Ctx) error {
+func SignUp(c fiber.Ctx) error {
 	return utils.ResponseHelper(c, fiber.StatusCreated, "Sign Up", nil)
 }

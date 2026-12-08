@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/aishwary11/fiber-tut/utils"
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 	"github.com/golang-jwt/jwt/v5"
 	"go.mongodb.org/mongo-driver/bson"
 )
@@ -15,7 +15,7 @@ import (
 var jwtSecret = []byte(os.Getenv("JWT_SECRET"))
 
 func JWTMiddleware() fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 		authHeader := c.Get("Authorization")
 		if !strings.HasPrefix(authHeader, "Bearer ") {
 			return utils.ResponseHelper(c, fiber.StatusUnauthorized, "Missing or malformed JWT", nil)
