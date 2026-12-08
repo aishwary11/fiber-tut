@@ -17,7 +17,7 @@ func StartConsumer(broker, topic, groupID string) {
 		GroupID:  groupID,
 		Topic:    topic,
 		MinBytes: 1,
-		MaxBytes: 10e6,
+		MaxBytes: 10e6, // 10 MB,
 	})
 	log.Println("✅ Kafka consumer initialized")
 	ctx, cancel := context.WithCancel(context.Background())
